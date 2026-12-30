@@ -1,0 +1,28 @@
+# Build output and local runs
+/FlaskPaw2.exe
+/FlaskPaw2.gif
+/*.zip
+/*.png
+/src/paw.ico
+/src/reactions-prompt.txt
+/表情包/
+/checks/*
+!/checks/python_check.py
+*.pdb
+*.log
+*.tsv
+
+# Editor and Python state
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.env
+.env.*
+Thumbs.db
+.DS_Store
