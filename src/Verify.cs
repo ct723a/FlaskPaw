@@ -113,7 +113,7 @@ namespace FlaskPaw{
                         art.Draw(p,304,1.65,a,i>=5?3.05:1.0,a,titles[(int)a],Color.Transparent);
                         g.DrawImageUnscaled(tile,(i%5)*284+10,(i/5)*304);
                     }
-                    b.Save("Preview.png",ImageFormat.Png);
+                    b.Save("checks/Preview.png",ImageFormat.Png);
                 }
                 using(var b=new Bitmap(1280,780))using(var g=Graphics.FromImage(b)){
                     g.Clear(paper);
@@ -134,7 +134,7 @@ namespace FlaskPaw{
                         g.DrawImageUnscaled(tile,320*i+6,0);
                     }
                     art.Reminder=-1;
-                    b.Save("Reminder.png",ImageFormat.Png);
+                    b.Save("checks/Reminder.png",ImageFormat.Png);
                 }
                 CheckCaptions(art);
                 CheckReactions(art);
@@ -152,7 +152,7 @@ namespace FlaskPaw{
                     art.Draw(p,320,1.05,poses[i],i==1?1.0:1.45,poses[i],labels[i],Color.Transparent);
                     g.DrawImageUnscaled(tile,i*320,0);
                 }
-                b.Save("Caption.png",ImageFormat.Png);
+                b.Save("checks/Caption.png",ImageFormat.Png);
             }
             using(var lineup=new Bitmap(1120,200))
             using(var draw=Graphics.FromImage(lineup)) {
@@ -219,7 +219,7 @@ namespace FlaskPaw{
                     using(var brush=new SolidBrush(grounds[i%3]))bg.FillRectangle(brush,x,y,size,size);
                     bg.DrawImageUnscaled(a,x,y);
                 }
-                grid.Save(size==320?"Reactions.png":"checks/reactions-"+size+".png",ImageFormat.Png);
+                grid.Save(size==320?"checks/Reactions.png":"checks/reactions-"+size+".png",ImageFormat.Png);
                 Assert(true,"all stickers and faces visible at "+size+" px");
                 if(size!=320)continue;
                 Action<Graphics,Reaction,double> draw=(ctx,mood,t)=>art.Draw(ctx,size,1.2,Activity.Coffee,1.5,Activity.Coffee,"这杯给你",Color.Transparent,mood,t);
@@ -242,7 +242,7 @@ namespace FlaskPaw{
             const int n=320;
             using(var b=new Bitmap(n,n,PixelFormat.Format32bppPArgb))
             using(var g=Graphics.FromImage(b))
-            using(var f=new BinaryWriter(File.Create("FlaskPaw2.gif"))){
+            using(var f=new BinaryWriter(File.Create("checks/FlaskPaw.gif"))){
                 var colors=new Dictionary<int,int>();
                 Action<int> draw=i=>{
                     int[] seq={1,6,7,8,2,3,10,9};int k=i/48;Activity mode=(Activity)seq[k];

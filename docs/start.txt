@@ -1,0 +1,37 @@
+试剂小爪 2.1　·　FlaskPaw
+
+解压整个文件夹，按设备选一个入口。
+
+Windows 64 位
+  双击 Windows/FlaskPaw.exe。点耳朵摸头，点身体递咖啡，右键选任务、设组会。
+  需要 .NET Framework 4.8。更新前先在托盘右键「退出小爪」，原有日程会保留。
+
+Linux x86-64
+  在图形桌面打开终端，进入本目录，执行
+    chmod +x Linux/FlaskPaw
+    ./Linux/FlaskPaw
+  需要 GTK 3 和 libwebp.so.7。Ubuntu 24.04 缺库时安装 libgtk-3-0t64、libwebp7。
+  左键摸头或拖动，右键可切换大小、设一条提醒、退出。透明和置顶效果取决于桌面环境。
+
+Android 8.0 及以上
+  把 Android/FlaskPaw.apk 传到手机后安装。应用名叫「小爪自习室」。
+  打开后可以互动、设专注时间。计时结束会跳起来，切回前台会核对时间。
+
+iPhone、iPad 和浏览器
+  网页在 Mobile/index.html。电脑上可以双击打开。
+  iPhone 可把这个页面放在自己的网站上，或通过同一可信 Wi-Fi 打开。
+  在装有 Python 3 的电脑上，进入解压后的 FlaskPaw 目录，执行
+    python -m http.server 8765 --directory Mobile
+  在 iPhone 的 Safari 里访问 http://电脑的局域网地址:8765/ ，例如 http://192.168.1.8:8765/ 。
+  只在受信任的局域网使用。这个命令会分享 Mobile 目录，用完按 Ctrl+C 关闭。
+
+手机端在应用或网页内陪伴，不会悬浮到其他应用，也不会连接电脑的训练进程。
+
+电脑端跟随 Python
+  先启动小爪，再运行 python Python/demo_train.py 。Linux 可用 python3。
+  使用本机同一用户的 Python 进程或 Jupyter 内核。把 Python/flaskpaw.py 复制到自己的脚本旁边即可复用。
+
+表情包
+  Stickers 里有 9 张无字图和 9 张配字图。
+
+使用说明　https://github.com/ct723a/FlaskPaw#readme

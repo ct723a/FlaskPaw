@@ -11,7 +11,10 @@ import time
 def status_path():
     if os.environ.get("FLASKPAW_STATUS"):
         return Path(os.environ["FLASKPAW_STATUS"])
-    root = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / ".local" / "share"))
+    if os.name == "nt":
+        root = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / "AppData" / "Local"))
+    else:
+        root = Path(os.environ.get("XDG_DATA_HOME") or (Path.home() / ".local" / "share"))
     return root / "FlaskPaw" / "activity.tsv"
 
 _lock = threading.Lock()

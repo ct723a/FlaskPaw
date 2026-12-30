@@ -1,6 +1,8 @@
 # 试剂小爪使用说明
 
-在 64 位 Windows 上双击 `FlaskPaw2.exe`，需要 .NET Framework 4.8。更新时先右键「退出小爪」，换上新版再打开。日程会保留。
+[下载合包](https://github.com/ct723a/FlaskPaw/releases/latest/download/FlaskPaw.zip) 后，按设备查看[启动步骤](start.txt)。下面介绍 Windows 桌宠。
+
+在 64 位 Windows 上双击 `Windows/FlaskPaw.exe`，需要 .NET Framework 4.8。更新时先右键「退出小爪」，换上新版再打开。日程会保留。
 
 ## 桌面操作
 
@@ -49,17 +51,29 @@
 
 程序从 `%LOCALAPPDATA%\FlaskPaw\activity.tsv` 读取最新一条本机消息，内容包括事件类型、轮次、总数和可选的 loss。多个脚本同时上报时，想固定看某个任务，可以单独选择它的训练 CSV。
 
+## Linux 桌宠
+
+在图形桌面运行 `./Linux/FlaskPaw`，右键可设置一条提醒、暂停跟随 Python、切换大小或退出。提醒保存在用户数据目录 `FlaskPaw/reminder.txt`。使用 XDG 默认设置时，Python 消息在 `~/.local/share/FlaskPaw/activity.tsv`。桌面环境会影响置顶、移动和透明效果。
+
+Linux x86-64 版使用 GTK 3、libwebp.so.7 和 glibc 2.35 及以上。Ubuntu 24.04 缺库时可以安装 `libgtk-3-0t64` 和 `libwebp7`。
+
 ## 从源码构建
 
-在 Windows PowerShell 中进入仓库根目录。构建脚本调用 .NET Framework 自带的 64 位 C# 编译器，生成 `FlaskPaw2.exe` 和表情包。
+所有构建命令均从仓库根目录运行。中间文件放在 `checks` 目录，合包输出为根目录的 `FlaskPaw.zip`。
+
+### Windows
 
 ```powershell
 .\build.ps1
 .\checks\Verify.exe
 ```
 
-加上 `movie` 参数可以生成动图。运行 `.\FlaskPaw2.exe --measure` 会启动约 17 秒的离屏测试。Python 联动测试需要当前环境装有 matplotlib、jupyter_client 和 ipykernel。
+编译使用 .NET Framework 的 64 位 C# 编译器，生成 `checks/FlaskPaw.exe`。运行 `.\checks\FlaskPaw.exe --measure` 可做约 17 秒的离屏测试。Python 联动测试需要 matplotlib、jupyter_client、ipykernel，运行 `python checks/python_check.py`。
 
-```powershell
-python checks/python_check.py
-```
+### 合包
+
+1. 在 Windows 上安装 Node.js 和 sharp，运行 `.\build.ps1 -Portable`。它会从 Windows 版角色渲染器导出 240 帧，生成共享的 WebP 动画数据和手机网页。
+2. 在同一份工作目录的 Linux x86-64 环境安装 g++、binutils、pkg-config、libgtk-3-dev、libwebp-dev。在有图形会话的终端运行 `bash tools/linux.sh` 构建并自测。
+3. 在 Windows 设置 `JAVA_HOME` 和 `ANDROID_HOME`，使用 JDK 17 或更高版本、Android SDK Platform 35、Build Tools 35.0.0，运行 `.\tools\android.ps1`。首次构建会在 `%LOCALAPPDATA%\FlaskPaw-Build` 下生成本地签名密钥。更新同一安装包要保留这组文件和 Windows 用户环境。
+4. 可选网页测试使用 Playwright 和 Chromium，运行 `node checks/mobile.cjs`。可用环境变量 `PAW_BROWSER` 指定浏览器可执行文件路径。
+5. 在 Windows 运行 `python tools/bundle.py`，校验各平台程序并生成合包。

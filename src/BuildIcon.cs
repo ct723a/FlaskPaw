@@ -43,8 +43,8 @@ class BuildIcon {
         string[] lines={"抱一下再写","靠咖啡续命","先嗦两口","假装听懂了","它收敛了！","我就改了一行","我眯五分钟","再跑最后一遍","让我康康"};
         int[] columns={0,412,833,1254},rows={0,416,833,1254};
         const int cell=432,small=128;
-        Directory.CreateDirectory("表情包");
-        Directory.CreateDirectory("表情包/科研配字");
+        Directory.CreateDirectory("checks/stickers");
+        Directory.CreateDirectory("checks/stickers/科研配字");
         using(var contact=new Bitmap(672,672))
         using(var preview=Graphics.FromImage(contact))
         using(var src=new Bitmap("src/reactions.png"))
@@ -63,22 +63,22 @@ class BuildIcon {
                 using(var tile=new Bitmap(cell,cell,PixelFormat.Format32bppArgb)){
                     using(var g=Graphics.FromImage(tile))
                         g.DrawImageUnscaled(crop,(cell-box.Width)/2,(cell-box.Height)/2);
-                    tile.Save(Path.Combine("表情包","0"+(i+1)+"-"+names[i]+".png"),ImageFormat.Png);
+                    tile.Save(Path.Combine("checks/stickers","0"+(i+1)+"-"+names[i]+".png"),ImageFormat.Png);
                     target.DrawImage(tile,x*small,y*small,small,small);
                     using(var sticker=WithLabel(tile,lines[i])){
-                        sticker.Save(Path.Combine("表情包/科研配字","0"+(i+1)+"-"+lines[i]+".png"),ImageFormat.Png);
+                        sticker.Save(Path.Combine("checks/stickers/科研配字","0"+(i+1)+"-"+lines[i]+".png"),ImageFormat.Png);
                         preview.DrawImage(sticker,x*224+6,y*224+6,212,212);
                     }
                 }
             }
             atlas.Save("checks/reactions.png",ImageFormat.Png);
-            contact.Save("Stickers.png",ImageFormat.Png);
+            contact.Save("checks/Stickers.png",ImageFormat.Png);
         }
     }
     public static void Main() {
         BuildReactions();
         using(var a=new Bitmap("src/atlas.png"))
-        using(var f=new BinaryWriter(File.Create("src/paw.ico"))) {
+        using(var f=new BinaryWriter(File.Create("checks/paw.ico"))) {
             int[] dims={16,24,32,48,64,128,256};
             f.Write((ushort)0);f.Write((ushort)1);f.Write((ushort)dims.Length);
             int pos=6+dims.Length*16;

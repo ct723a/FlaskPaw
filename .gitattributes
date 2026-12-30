@@ -4,5 +4,10 @@
 *.py text eol=lf
 *.ipynb text eol=lf
 *.md text eol=lf
+*.sh text eol=lf
+*.cpp text eol=lf
+*.java text eol=lf
+*.html text eol=lf
+*.cjs text eol=lf
 *.png binary
 *.gif binary

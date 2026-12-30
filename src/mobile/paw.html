@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ecf6f1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>小爪自习室</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#1d4147;background:#ecf6f1;--teal:#137568}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse 85% 57% at 51% 38%,#fffcf1 2%,#f2f7ea 51%,transparent 96%),linear-gradient(170deg,#dff2ed 0%,#f6f8ea 68%,#f7f4eb 100%);user-select:none;-webkit-user-select:none}
+button{touch-action:manipulation;border:0;font:inherit;cursor:pointer;background:none;color:inherit;padding:0;display:inline-flex;align-items:center;justify-content:center}
+button:focus-visible{outline:3px solid #ffab5e;outline-offset:3px}
+button:active{transform:scale(.94)} button:disabled{opacity:.4;cursor:default}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8}
+main{max-width:500px;min-height:600px;height:100vh;height:100dvh;display:flex;flex-direction:column;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom))}
+header,.row{display:flex;align-items:center;justify-content:space-between}
+header{height:42px;flex:none;gap:10px}
+header svg{height:38px;width:38px;color:var(--teal);background:#fcfff9;border-radius:48% 52% 42% 58%;padding:6px}
+h1{font-size:19px;letter-spacing:1.5px;margin:0;font-weight:750}
+#clock{font-weight:600;color:#47746e;margin-left:auto;font-size:14px;font-variant-numeric:tabular-nums}
+.stage{position:relative;min-height:230px;flex:1;display:flex;justify-content:center;isolation:isolate}
+.orbit{position:absolute;inset:4% -5% 0;width:110%;height:96%;stroke-width:1.6;z-index:-1;opacity:.76}
+#pet{height:100%;width:100%;position:absolute;align-items:flex-end}
+#pet canvas{height:100%;width:100%;object-fit:contain;object-position:center bottom;transform:translateX(-1%)}
+#say{min-height:34px;position:relative;margin:-19px -12px 2px;text-align:center;letter-spacing:.35px;font-size:clamp(16px,4.55vw,19px);font-weight:700;color:#225860;pointer-events:none}
+.actions{display:flex;justify-content:space-around;margin:12px 0 22px;gap:5px}
+.actions button{font-weight:600;flex:1;flex-direction:column;font-size:13px;gap:5px}
+.actions svg{width:48px;height:48px;padding:11px;border-radius:19px;background:#fffcf5;box-shadow:0 2px 0 #1b605817;color:#2c7668;stroke-width:1.65}
+.actions button:nth-child(1) svg{color:#cc6260;background:#ffede6}
+.actions button:nth-child(2) svg{color:#ae622c;background:#fff0d7}
+.actions button:nth-child(3) svg{color:#bd5c38;background:#ffefe2}
+.actions button:nth-child(4) svg{color:#39736b;background:#def3e8}
+.focus{position:relative;flex:none;background:#fcfefae8;padding:15px 20px 19px;border-radius:26px;box-shadow:0 5px 28px #4362540c,0 1px 2px #254f430f}
+.kicker{font-weight:650;font-size:14px;color:#39625b;gap:7px;display:flex;align-items:center}
+.kicker:before{content:"";background:#ed9359;width:8px;height:8px;border-radius:50%}
+#reset{font-size:13px;color:#47736a;gap:4px;min-height:32px;min-width:52px}
+#reset svg{width:15px;height:15px}
+.timer{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:4px 0 12px}
+#remaining{font-size:clamp(35px,10.9vw,51px);line-height:1.25;letter-spacing:.02em;font-weight:660;font-variant-numeric:tabular-nums}
+.step{height:40px;width:40px;border-radius:50%;background:#eaf4ee;font-size:23px}
+#go{color:#fff;background:var(--teal);border-radius:16px;width:100%;min-height:46px;font-weight:650;gap:8px;font-size:16px}
+#go svg{width:17px;height:17px;fill:currentColor}
+#track{height:3px;margin:0 4px 15px;background:#e1ede6;border-radius:5px;overflow:hidden}
+#bar{height:100%;background:#ee945e;width:0}
+@media(max-height:730px){main{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:calc(10px + env(safe-area-inset-bottom));min-height:550px}.actions{margin:6px 0 13px}.actions svg{height:41px;width:41px;padding:9px}.focus{padding:9px 16px 12px}#track{margin-bottom:9px}.timer{margin:0 0 7px}#remaining{font-size:34px}.stage{min-height:193px}#say{margin-top:-13px}}
+@media(min-width:760px){main{max-height:990px}.stage{min-height:320px}#say{margin-top:-30px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+<main>
+<header><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 9q-1 3 2 3h12q3 0 2-3l-6-9V3"/><path d="M7 14q3-2 5 0t5 0"/><circle cx="11" cy="17" r="1" fill="currentColor"/></svg><h1>小爪自习室</h1><time id="clock"></time></header>
+<section class="stage">
+<svg viewBox="0 0 380 390" class="orbit" aria-hidden="true">
+<g stroke="#a1cdc0" stroke-dasharray="3 8"><ellipse cx="192" cy="191" rx="177" ry="124" transform="rotate(-24 192 191)"/></g>
+<g stroke="#88baad" stroke-width="2.2"><path d="M296 68h18m-14 0v16l-13 22q-2 5 4 5h29q6 0 3-6l-13-21V68"/><path d="M294 96q5-4 10 0t12 0"/><circle cx="304" cy="58" r="3"/><circle cx="313" cy="49" r="2"/></g>
+<g stroke="#a1c8b9" stroke-width="2"><path d="M30 229l20-13 22 10 1 24-20 13-22-10zM52 263l2 16 17 8M31 253l-13 10"/><circle cx="75" cy="289" r="4"/><circle cx="14" cy="266" r="3"/></g>
+<path d="M71 89q0 12-12 12 12 0 12 12 0-12 12-12-12 0-12-12M331 164q0 9-9 9 9 0 9 9 0-9 9-9-9 0-9-9" stroke="#eb9e58" fill="#ffd782"/>
+<circle cx="65" cy="128" r="3" stroke="none" fill="#f8b371"/><circle cx="294" cy="308" r="5" fill="#80c8ae" stroke="none"/></svg>
+<button id="pet" aria-label="摸摸小爪"><canvas width="320" height="320"></canvas></button>
+</section>
+<div id="say" role="status">小爪来啦</div>
+<nav class="actions" aria-label="和小爪互动">
+<button data-pose="9"><svg viewBox="0 0 24 24"><path d="M12 21C10 19 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-8 11-10 13z" fill="#ffb6a6"/></svg>摸头</button>
+<button data-pose="5"><svg viewBox="0 0 24 24"><path d="M3 8h14v5q0 7-7 7t-7-7zM17 9q5-1 5 3t-6 3M3 22h15M7 5Q9 4 7 2M12 5q2-1 0-3"/></svg>咖啡</button>
+<button data-pose="6"><svg viewBox="0 0 24 24"><path d="M2 11h20q-2 9-10 9T2 11zM9 21h6M5 6l16-4M5 8l16-2M7 8v3m4-3v3"/></svg>吃面</button>
+<button data-pose="7"><svg viewBox="0 0 24 24"><path d="M12 2q0 10-10 10 10 0 10 10 0-10 10-10-10 0-10-10z" fill="#9ddabc"/><path d="M4 2v5M1.5 4.5h5M20 17v5m-2.5-2.5h5"/></svg>伸懒腰</button>
+</nav>
+<section class="focus">
+<div class="row"><span class="kicker" id="label">专注计时</span><button id="reset"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg>重置</button></div>
+<div class="timer"><button class="step" id="less" aria-label="减少五分钟">−</button><output id="remaining">25:00</output><button class="step" id="more" aria-label="增加五分钟">+</button></div>
+<div id="track"><div id="bar"></div></div>
+<button id="go"><svg viewBox="0 0 24 24"><path id="symbol" d="M6 4l13 8-13 8z"/></svg><span id="startText">开始专注</span></button>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), canvas=document.querySelector("canvas"), ctx=canvas.getContext("2d");
+const images=[];
+(function unpack(){
+  const binary=atob("__POSES__"), data=Uint8Array.from(binary,x=>x.charCodeAt(0)), view=new DataView(data.buffer);
+  for(let p=0;p<data.length;){
+    const size=view.getUint32(p,true);p+=4;
+    images.push(URL.createObjectURL(new Blob([data.subarray(p,p+size)],{type:"image/webp"})));p+=size;
+  }
+})();
+const words=["我陪你坐一会儿","这轮我陪你等","慢慢来，有我呢","这一轮结束啦！ヽ(≧▽≦)ﾉ","先歇一会儿","这杯给你 (^▽^)っ","先嗦两口 (｡•～•｡)","一起伸个懒腰吧","我眯五分钟 (-ω-)zZ","贴贴，充个电 (づ•ω•)づ"];
+let pose=-1,started=0,hold=0,cache=[],last=-1,anim=0;
+function act(n,ms=5200,msg){
+  hold=ms ? Date.now()+ms : 0;
+  $("say").textContent=msg||words[n];
+  if(n!==pose){pose=n;cache=Array.from({length:24},(_,i)=>{const pic=new Image();pic.src=images[n*24+i];return pic})}
+  started=performance.now();last=-1;draw();
+}
+function draw(){
+  clearTimeout(anim);if(document.hidden)return;
+  const t=(performance.now()-started)/1000;
+  const i=pose===3?Math.min(23,Math.floor(t/.079)):Math.floor(t*(pose===5?4.8:pose===6?24/3.3:10))%24;
+  let pic=cache[i];
+  if(last!==i&&pic.complete&&pic.naturalWidth){ctx.clearRect(0,0,320,320);ctx.drawImage(pic,0,0);last=i}
+  anim=setTimeout(draw,pose===3?40:72);
+}
+let cfg={span:25,left:1500000,end:0,done:false};
+try{
+  const a=JSON.parse(localStorage.getItem("paw-focus"));
+  if(a&&a.span>=5&&a.span<=90&&a.left>=0&&a.left<=5400000&&Number.isFinite(a.end))cfg=a;
+}catch(_){}
+const save=()=>{try{localStorage.setItem("paw-focus",JSON.stringify(cfg))}catch(_){}};
+const pad=x=>String(x).padStart(2,"0");
+function tick(){
+  const date=new Date(), t=Date.now(), active=cfg.end>0;
+  $("clock").textContent=pad(date.getHours())+":"+pad(date.getMinutes());
+  if(active&&t>=cfg.end){
+    cfg.done=true;cfg.left=0;cfg.end=0;save();act(3,4800);return tick()
+  }
+  if(hold&&t>=hold)act(active?2:0,0,cfg.done?"辛苦了，喝口水吧":undefined);
+  const left=active?Math.max(0,cfg.end-t):cfg.left, sec=Math.ceil(left/1000);
+  $("remaining").textContent=pad(Math.floor(sec/60))+":"+pad(sec%60);
+  $("bar").style.width=Math.max(0,100-left/(cfg.span*600))+"%";
+  $("label").textContent=active?"专注中":cfg.done?"这一轮完成了":cfg.left<cfg.span*60000?"已暂停":"专注计时";
+  $("startText").textContent=active?"暂停":cfg.done?"再来一轮":cfg.left<cfg.span*60000?"继续专注":"开始专注";
+  $("symbol").setAttribute("d",active?"M6 4h3v16H6zM15 4h3v16h-3z":"M6 4l13 8-13 8z");
+  $("less").disabled=active||cfg.span<=5;$("more").disabled=active||cfg.span>=90;
+}
+function reset(step=0){
+  cfg.span=Math.max(5,Math.min(90,cfg.span+step));cfg.left=cfg.span*60000;cfg.done=false;cfg.end=0;save();act(0,0);tick();
+}
+$("less").onclick=()=>reset(-5);$("more").onclick=()=>reset(5);$("reset").onclick=()=>reset();
+$("go").onclick=()=>{
+  if(cfg.end){cfg.left=Math.max(1,cfg.end-Date.now());cfg.end=0;act(5,4000,"歇会儿，喝点水")}
+  else{if(cfg.done){cfg.done=false;cfg.left=cfg.span*60000}cfg.end=Date.now()+cfg.left;act(1,4500)}
+  save();tick();
+};
+$("pet").onclick=()=>act(9,4200);
+document.querySelectorAll("[data-pose]").forEach(el=>el.onclick=()=>act(Number(el.dataset.pose)));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){tick();draw()}else clearTimeout(anim)});
+const h=new Date().getHours();act(cfg.end?2:h<5||h>=22?8:h<11?5:h<14?6:0);tick();setInterval(tick,500);
+</script>
+</html>

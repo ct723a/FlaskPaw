@@ -1,10 +1,10 @@
-﻿import sys, os, tempfile, subprocess, time, pathlib
+import sys, os, tempfile, subprocess, time, pathlib
 from jupyter_client import KernelManager
 from pathlib import Path
 
 base=Path(__file__).resolve().parents[1]
 os.chdir(base)
-sys.path.insert(0,str(base))
+sys.path.insert(0,str(base/"python"))
 import flaskpaw as fp
 with tempfile.TemporaryDirectory() as d:
     os.environ["FLASKPAW_STATUS"]=str(Path(d)/"test.tsv")
@@ -32,7 +32,7 @@ with tempfile.TemporaryDirectory() as d:
     print('OK Matplotlib export',flush=True)
     km=KernelManager(kernel_name='python3')
     km.kernel_spec.argv[0]=sys.executable
-    km.start_kernel(cwd=str(base))
+    km.start_kernel(cwd=str(base/"python"))
     try:
         cli=km.blocking_client();cli.start_channels();cli.wait_for_ready(timeout=20)
         def cell(code,status='ok'):
